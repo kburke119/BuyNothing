@@ -297,6 +297,7 @@ Return ONLY a JSON object with this exact structure:
       'Colorfl': 'Colorful', 
       'Bllet': 'Bullet',
       'Moistrizing': 'Moisturizing',
+      'moistrizing': 'moisturizing',
       'Hyalronic': 'Hyaluronic',
       'Slfate': 'Sulfate',
       'Cbic': 'Cubic',
@@ -307,7 +308,14 @@ Return ONLY a JSON object with this exact structure:
       'Aerodynami': 'Aerodynamic',
       'Handl': 'Handles',
       'Realisti': 'Realistic',
-      'Miniatr': 'Miniatures'
+      'Miniatr': 'Miniatures',
+      'whit ': 'white ',
+      'desigend': 'designed',
+      'qualit ': 'quality ',
+      'perfomance': 'performance',
+      'comfortabl': 'comfortable',
+      'durabilit': 'durability',
+      'reliabil': 'reliability'
     };
     
     Object.entries(typoFixes).forEach(([typo, correct]) => {
@@ -348,6 +356,16 @@ Return ONLY a JSON object with this exact structure:
     // Fix duplicate words that can occur from replacements
     title = title.replace(/(\w+)\s+\1/gi, '$1'); // Remove duplicate words
     description = description.replace(/(\w+)\s+\1/gi, '$1'); // Remove duplicate words in description
+    
+    // Ensure description ends properly
+    if (description && !description.endsWith('.') && !description.endsWith('!') && !description.endsWith('?')) {
+      description = description + '.';
+    }
+    
+    // Fix incomplete sentence endings
+    description = description.replace(/\s+and\s*\.$/, ' and premium quality.');
+    description = description.replace(/\s+for\s*\.$/, ' for everyday use.');
+    description = description.replace(/\s+with\s*\.$/, ' with superior quality.');
     
     // Clean brand field - no branded names
     let brand = data.brand || 'Generic';
