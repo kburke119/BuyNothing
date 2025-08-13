@@ -1,0 +1,68 @@
+Persist the balance in the database
+As discussed earlier, add a creditBalance column to your users table (or repurpose totalMoneySaved if you’re no longer using it). Every time the user earns rewards or spins the wheel, update this column in a transaction so it always reflects their current available balance.
+
+Check the balance in the checkout API
+In server/routes.ts, modify the POST /api/orders handler to enforce the balance:
+
+ts
+Copy
+Edit
+app.post("/api/orders", authenticateToken, async (req: any, res) => {
+  const userId = req.user.id;
+  // calculate cart total server‑side
+  const cartItems = await storage.getCartItems(userId.toString());
+  const total = cartItems.reduce((sum, item) => {
+    return sum + Number(item.customPrice ?? item.product?.price ?? 0) * item.quantity;
+  }, 0);
+
+  // fetch user to check balance
+  const user = await storage.getUserById(userId);
+  if (!user) return res.status(404).json({ error: "User not found" });
+
+  if (total > Number(user.creditBalance)) {
+    return res.status(400).json({ error: "Insufficient JBN balance" });
+  }
+
+  // otherwise create the order and deduct balance atomically
+  const order = await db.transaction(async (tx) => {
+    const newOrder = await storage.createOrder({ userId: userId.toString(), total: total.toFixed(2) });
+    // …insert order items here…
+    await storage.updateUser(userId, {
+      creditBalance: (Number(user.creditBalance) - total).toFixed(2),
+    });
+    // clear cart
+    await storage.clearCart(userId.toString());
+    return newOrder;
+  });
+
+  res.json(order);
+});
+Running the calculation server‑side prevents a malicious client from bypassing the check.
+
+Expose the user’s balance to the frontend
+Ensure that /api/auth/me (or a dedicated endpoint) returns creditBalance. Update client/src/lib/api.ts and the useAuth hook to include it in the user object.
+
+Show the balance and cart total in the UI
+In your cart sidebar and checkout modal, display:
+
+tsx
+Copy
+Edit
+<div className="text-sm text-gray-600">
+  JBN Balance: ${user.creditBalance}
+</div>
+<div className="text-lg font-bold">
+  Cart Total: ${cartTotal}
+</div>
+Compute cartTotal on the client either from useCartStore or by calling a new endpoint. If cartTotal > user.creditBalance, disable the “Checkout” button and show a message such as “You don’t have enough JBN dollars. Remove items or earn more rewards.”
+
+Allow cart adjustments
+You already have removeItem and quantity adjustment functions in useCartStore. Make sure they’re accessible in your cart UI so users can remove items until the total fits within their balance.
+
+Update balance after checkout
+After a successful checkout, invalidate the cart and user queries. The response from the /api/orders call can include the new balance; update your state accordingly so the user sees the remaining JBN dollars immediately.
+
+Use a persistent database
+As before, point DATABASE_URL at an external Postgres instance (Supabase, Neon, etc.) so that user balances and orders aren’t lost when Replit restarts.
+
+With these changes, the JBN credit system will mirror real‑life spending: a balance is stored per user in your database, rewards and spins credit that balance, and the checkout process debits it. If a user tries to spend more than they have, the server rejects the order and the frontend prompts them to remove items or complete more anti‑consumption activities to earn additional JBN dollars

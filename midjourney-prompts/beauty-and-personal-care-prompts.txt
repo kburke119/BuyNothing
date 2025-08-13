@@ -1,0 +1,75 @@
+Beauty & Personal Care Midjourney Prompts - 25 Professional Product Photos
+================================================================
+
+**FORMAT FOR MIDJOURNEY:**
+Copy each prompt exactly as written, including the --v 6.1 --style raw --q 2 --ar 1:1 parameters
+
+**SKINCARE (8 prompts)**
+
+1. Product photo of vitamin C serum bottle, amber glass dropper bottle, 30ml size, minimalist label design, premium skincare packaging, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+2. Product photo of moisturizing face cream jar, white frosted glass container, silver lid, 50ml anti-aging formula, luxury skincare branding, elegant presentation, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+3. Product photo of facial cleanser tube, squeeze tube packaging, green tea extract formula, 150ml size, clean beauty design, pump dispenser top, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+4. Product photo of retinol night cream, dark blue glass jar, protective packaging, anti-aging formula, 30ml premium size, sophisticated branding, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+5. Product photo of hyaluronic acid serum, clear glass bottle with dropper, transparent formula, hydrating skincare, minimalist packaging design, 15ml concentration, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+6. Product photo of clay face mask, squeeze tube packaging, charcoal detox formula, black tube design, 100ml size, purifying skincare, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+7. Product photo of eye cream tube, small 15ml size, anti-aging formula, precision applicator tip, luxury skincare packaging, premium presentation, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+8. Product photo of sunscreen lotion bottle, SPF 50 protection, lightweight formula, pump dispenser, 200ml family size, beach-ready packaging, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**MAKEUP (7 prompts)**
+
+9. Product photo of liquid foundation bottle, pump dispenser, medium coverage formula, shade range variety, professional makeup brand, sleek packaging design, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+10. Product photo of mascara tube, black packaging, volumizing formula, curved brush applicator, waterproof design, premium cosmetics branding, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+11. Product photo of eyeshadow palette, 12-shade collection, neutral tones, matte and shimmer finishes, magnetic closure, professional makeup artistry, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+12. Product photo of lipstick tube, classic bullet shape, creamy matte finish, red shade, luxury metal case, magnetic closure, high-end cosmetics, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+13. Product photo of concealer pen, click-pen applicator, full coverage formula, skin tone matching, precision application, travel-friendly size, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+14. Product photo of blush compact, powder formula, soft pink shade, mirror included, professional makeup brand, elegant packaging design, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+15. Product photo of setting spray bottle, makeup finishing mist, 100ml size, fine mist nozzle, long-lasting formula, professional cosmetics, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**HAIR CARE (5 prompts)**
+
+16. Product photo of shampoo bottle, sulfate-free formula, 500ml family size, pump dispenser, natural ingredients, eco-friendly packaging, hair care essentials, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+17. Product photo of hair serum bottle, glass dropper bottle, argan oil formula, 50ml treatment size, luxury hair care, nourishing treatment, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+18. Product photo of dry shampoo spray, aerosol can design, volume-boosting formula, 200ml size, quick refresh styling, modern packaging, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+19. Product photo of hair mask jar, deep conditioning treatment, 250ml size, weekly intensive care, natural ingredients, premium hair therapy, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+20. Product photo of leave-in conditioner spray, detangling formula, 150ml size, heat protection, lightweight treatment, pump spray bottle, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**PERSONAL CARE & BODY (3 prompts)**
+
+21. Product photo of natural deodorant stick, aluminum-free formula, eco-friendly packaging, 75g size, organic ingredients, sustainable personal care, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+22. Product photo of body lotion bottle, moisturizing formula, 400ml pump bottle, shea butter ingredients, daily hydration, family size packaging, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+23. Product photo of body scrub jar, exfoliating formula, sugar scrub texture, 200ml size, spa-quality treatment, natural ingredients, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**FRAGRANCE (2 prompts)**
+
+24. Product photo of perfume bottle, elegant glass design, 50ml eau de parfum, luxury fragrance, sophisticated bottle shape, premium presentation, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+25. Product photo of body mist spray, refreshing fragrance, 250ml size, everyday scent, lightweight formula, travel-friendly design, casual fragrance option, studio lighting, white background, hyperrealistic, professional beauty photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**OPTIMIZATION NOTES:**
+- All prompts use --v 6.1 for latest Midjourney model
+- --style raw ensures realistic product photography
+- --q 2 provides optimal quality/speed balance
+- --ar 1:1 creates square images perfect for e-commerce
+- Each prompt specifies formulations, sizes, and packaging details
+- Professional beauty photography with clean, commercial presentation
+- Hyperrealistic keyword ensures authentic beauty product appearance
+- Covers complete beauty routine from skincare to fragrance

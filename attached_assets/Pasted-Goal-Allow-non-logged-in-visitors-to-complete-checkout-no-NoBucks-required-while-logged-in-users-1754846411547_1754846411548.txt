@@ -1,0 +1,183 @@
+Goal: Allow non‑logged‑in visitors to complete checkout (no NoBucks required), while logged‑in users keep the current NoBucks‑gated checkout (balance check + deduction + rewards). Maintain the current database and UI style.
+
+High‑level behavior
+Two checkout paths
+
+Logged‑in user: Preserve existing flow (NoBucks balance check, deduction, order record linked to user, rewards logic).
+
+Guest user (not logged in): Allow checkout without NoBucks. Collect minimal info (email, display name optional), create a guest order record, and show the same “Order Confirmed” UI. Do not change any balances or issue rewards.
+
+Soft upsell: On the guest confirmation screen, show a call‑to‑action to create an account to earn NoBucks for future “purchases.” Offer a 1‑click “Convert this guest order to my account” if they sign up immediately (attach the order after signup).
+
+Abuse guardrails: Basic rate‑limit on guest checkouts by session/IP and a simple honeypot. (No captchas unless one already exists.)
+
+Tech assumptions (adjust to this codebase)
+If the backend is Node/Express + Prisma (SQLite/Postgres): follow the Node plan below.
+
+If it’s Python/Flask + SQLAlchemy: follow the Flask plan below.
+
+Reuse existing cart/session logic and UI components. Do not break existing routes.
+
+Data model changes
+Add fields to the existing orders table (keep current fields):
+
+userId (nullable) — already exists for logged‑in orders.
+
+New: isGuest: boolean (default false)
+
+New: guestEmail: string | null
+
+New: guestDisplayName: string | null
+
+New: sessionId: string | null (tie to anonymous session)
+
+New: conversionToken: string | null (one‑time token to attach guest order to a new account created on the confirmation page; expires in 24h)
+
+Indexes on (isGuest), (guestEmail), (sessionId).
+
+If you track balance movements in a transactions table, do nothing for guest orders.
+
+API & server tasks
+Shared
+Ensure cart retrieval works for both guests (by sessionId) and users (by userId).
+
+Add a small rate‑limit for the POST /checkout/guest endpoint (e.g., 5 attempts / 10 min / IP + sessionId).
+
+Add a hidden honeypot field (e.g., website); if filled, reject.
+
+Node/Express + Prisma
+Schema
+
+Update prisma/schema.prisma with the new order fields.
+
+Run npx prisma migrate dev -n "add-guest-checkout-fields".
+
+Routes
+
+Add POST /api/checkout/guest:
+
+Validate cart exists and is non‑empty (from session).
+
+Validate email (required), displayName (optional).
+
+Create Order with isGuest=true, guestEmail, guestDisplayName, sessionId, conversionToken.
+
+Do not check/deduct NoBucks.
+
+Clear cart (for that session).
+
+Return { orderId, confirmationNumber }.
+
+Keep existing POST /api/checkout (logged‑in):
+
+Unchanged: verify NoBucks >= cartTotal, create order with userId, deduct balance in a transaction, log reward if applicable.
+
+Conversion endpoint
+
+Add POST /api/orders/convert:
+
+Body: { conversionToken } (and user must be authenticated).
+
+Verify token age (< 24h), set order.userId = auth.user.id, set isGuest=false, null out guest fields, clear token.
+
+Idempotent (safe to call twice).
+
+Rate limiting
+
+Lightweight memory or Redis if present. Combine IP + sessionId key.
+
+Flask + SQLAlchemy (if applicable)
+Add Alembic migration to extend orders table with the fields above.
+
+Create @app.post("/api/checkout/guest") and /api/orders/convert with the same behavior.
+
+Use Flask‑Limiter if available, fallback to a simple in‑memory counter keyed by IP + session cookie.
+
+Frontend/UI tasks
+Checkout page logic
+
+If logged in: show current NoBucks flow (balance summary, deduction preview, final confirm).
+
+If not logged in: show a Guest Checkout form with:
+
+Email (required, show basic validation)
+
+Display Name (optional)
+
+Hidden honeypot input named website
+
+“Place Order” submits to /api/checkout/guest
+
+After success, route to the standard Order Confirmation page.
+
+Order Confirmation (guest)
+
+Success message and order number (same look as user orders).
+
+Below: “Create an account to earn NoBucks next time” + “Claim this order on signup”.
+
+If they click “Create account,” include the conversionToken in the signup redirect and call /api/orders/convert after auth.
+
+Header/Cart
+
+Cart badge should work for guests via session and for users via userId.
+
+Keep the visual design consistent; no new top‑nav items needed.
+
+Config & flags
+Add an env flag (default on):
+
+GUEST_CHECKOUT_ENABLED=true
+
+If false, hide the guest form and show the existing “Please log in to check out” message.
+
+Analytics & admin
+Fire the same “order_placed” event for guests with user_type: "guest".
+
+In admin/orders list: show a “Guest” badge, guest email, and conversion status.
+
+Optional: add a filter for isGuest.
+
+Edge cases
+If a guest begins checkout and then logs in mid‑flow, switch to user flow and require NoBucks (show a notice).
+
+If a guest tries to convert after 24h token expiry, show a friendly error and allow manual support.
+
+Do not allow more than one conversion per order.
+
+Acceptance criteria (must pass)
+✅ Non‑logged‑in visitor can add items, open checkout, enter email, and complete order without NoBucks or login.
+
+✅ Logged‑in user still must have enough NoBucks; balance is deducted and rewards apply exactly as before.
+
+✅ Guest orders appear in admin with isGuest=true and don’t affect any balances.
+
+✅ Rate‑limit and honeypot are active (manually verifiable).
+
+✅ “Create account & claim this order” flow works and attaches the order to the new account.
+
+✅ All existing tests still pass; add unit/integration tests for new endpoints and flows.
+
+Testing checklist (manual)
+Guest: add 2 items → checkout → enter email → confirm → see confirmation number → cart cleared.
+
+Guest: try 6 rapid submissions → last one blocked by rate‑limit (test message visible).
+
+User: with sufficient NoBucks → checkout succeeds and balance decreases correctly.
+
+User: with insufficient NoBucks → blocked with existing error.
+
+Guest: sign up from confirmation page → order appears in “My Orders”.
+
+Admin: filter by isGuest=true shows the guest order.
+
+Files likely needing updates (adjust to repo)
+Backend: routes/checkout.ts|js, routes/orders.ts|js, lib/prisma.ts, prisma/schema.prisma, middleware/rateLimit.ts, utils/validate.ts
+
+Frontend: pages/checkout.tsx|jsx, components/CheckoutForm.tsx, pages/order-confirmation.tsx, components/CartDrawer.tsx
+
+Config: .env.example, README.md (document flag & flow)
+
+Migrations: prisma/migrations/* or migrations/*
+
+Please implement the above with clean, typed code, reusing existing patterns in this repo. Keep the current UI/UX style, and don’t alter the NoBucks logic for authenticated users. If anything in the stack differs, adapt the same behavior to the actual frameworks used.

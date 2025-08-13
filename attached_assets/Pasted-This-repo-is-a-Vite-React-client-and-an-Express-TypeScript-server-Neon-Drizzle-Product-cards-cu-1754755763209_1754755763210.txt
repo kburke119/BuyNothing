@@ -1,0 +1,283 @@
+This repo is a Vite + React client and an Express/TypeScript server (Neon/Drizzle). Product cards currently load product.image (often Cloudinary). I want to drastically cut Cloudinary usage/costs and keep the site feeling “fresh” with far fewer source images.
+
+Goals:
+
+Add a server image proxy with local disk cache using sharp to generate and cache a few responsive sizes (WebP/AVIF/JPEG).
+
+Update the frontend to request images through this proxy (with srcset) instead of hitting Cloudinary directly.
+
+Add a rotating core catalog: keep only N products “active” and randomly rotate them daily/weekly from a larger pool so the store looks fresh without thousands of unique images.
+
+Provide scripts to:
+
+Prebuild derivatives (optional)
+
+Initialize or rebalance the core set
+
+(Optional) Copy originals from Cloudinary URL to cheap storage later (scaffold only)
+
+Constraints & Preferences:
+
+TypeScript everywhere server-side.
+
+Keep changes minimal and well-isolated.
+
+No breaking of current API routes.
+
+Long‑cache headers for image derivatives so CDN can cache (I’ll put Cloudflare/Bunny in front after).
+
+Avoid infinite size variants: snap to a small allowlist of widths.
+
+Don’t delete data; mark products isActive = true/false.
+
+ENV‑driven knobs.
+
+1) Dependencies & basic wiring
+Add to server/package.json:
+
+sharp, node-fetch
+
+Ensure types if needed: @types/node-fetch or switch to built‑in fetch if Node 18+.
+
+Create server/image-proxy.ts with:
+
+ALLOWED_WIDTHS = [384, 640, 1024, 1280]
+
+Route handler /i/:mode(p|u)/:id?:
+
+Mode p = by product id: read image URL from DB
+
+Mode u = by arbitrary URL (src query param) for fallback tests
+
+Query params: w (width), fmt (webp|avif|jpeg), q (quality 40–95)
+
+Local cache dir image-cache/ at repo root (create if missing)
+
+Cache key = SHA1 of sourceUrl|w|fmt|q
+
+If cached file exists → stream immediately with Cache-Control: public, max-age=31536000, immutable
+
+Otherwise: fetch original once, sharp resize/convert, write to cache, return
+
+In your server bootstrap (e.g., server/index.ts or server/routes.ts), mount:
+
+ts
+Copy
+Edit
+import { imageProxy } from "./image-proxy";
+app.get("/i/:mode(p|u)/:id?", imageProxy);
+Add .gitignore entry for image-cache/.
+
+Acceptance:
+
+GET /i/p/123?w=640&fmt=webp&q=72 returns an optimized, cached derivative for product id 123.
+
+A second request is served from disk instantly.
+
+2) Frontend change: use the proxy everywhere
+Find all <img> tags that use product.image directly (e.g., client/src/components/product-card.tsx).
+
+Replace with something like:
+
+tsx
+Copy
+Edit
+<img
+  src={`/i/p/${product.id}?w=640&fmt=webp&q=72`}
+  srcSet={[
+    `/i/p/${product.id}?w=384&fmt=webp&q=72 384w`,
+    `/i/p/${product.id}?w=640&fmt=webp&q=72 640w`,
+    `/i/p/${product.id}?w=1024&fmt=webp&q=72 1024w`,
+  ].join(", ")}
+  sizes="(max-width: 768px) 50vw, 25vw"
+  alt={product.title}
+  loading="lazy"
+  decoding="async"
+  className="w-full h-full object-cover rounded-t-lg"
+/>
+Do the same for any hero images or carousels.
+
+Keep a simple placeholder (e.g., 1×1 transparent or blurred tiny WebP via w=20) if needed.
+
+Acceptance:
+
+Browsing the catalog does not hit Cloudinary URLs directly (verify in Network panel).
+
+Images still render responsively.
+
+3) Database changes for rotation
+In @shared/schema (Drizzle), add:
+
+ts
+Copy
+Edit
+// boolean flags + timestamps
+isActive: boolean  // default false
+lastRotatedAt: timestamp (nullable)
+Add an index on isActive.
+
+Create server/rotation/config.ts:
+
+ts
+Copy
+Edit
+export const ROTATION_ENABLED = process.env.ROTATION_ENABLED === "true";
+export const CORE_SET_SIZE = Number(process.env.CORE_SET_SIZE || 300); // tweak
+export const ROTATION_CRON = process.env.ROTATION_CRON || "0 6 * * *"; // daily 6am
+export const ROTATION_STRATEGY = process.env.ROTATION_STRATEGY || "random"; // or "weighted"
+Create server/rotation/rotate-core-set.ts:
+
+Steps:
+
+Count active products; if > CORE_SET_SIZE, deactivate extras randomly (or least viewed if you have metrics); if < CORE_SET_SIZE, activate random from inactive until you hit the target.
+
+Update lastRotatedAt for those newly activated.
+
+Soft rules:
+
+Avoid re‑activating items that were active in the last X days (optional).
+
+Optionally keep a small “always active” curated set (IDs from ENV ALWAYS_ACTIVE_IDS).
+
+Expose an admin-only endpoint (protected if you have auth; otherwise behind if (process.env.NODE_ENV !== "production")):
+
+POST /admin/rotate-core-set → runs rotation once and returns counts.
+
+Add a lightweight cron:
+
+Use node-cron or cron package in the server to schedule rotate-core-set when ROTATION_ENABLED=true.
+
+Default daily at 06:00 per ROTATION_CRON.
+
+Acceptance:
+
+When enabled, exactly CORE_SET_SIZE products have isActive = true (plus any ALWAYS_ACTIVE_IDS).
+
+Non‑active products are excluded from the default storefront queries.
+
+4) Query changes to only show active products
+Anywhere products are listed for shoppers, add where isActive = true (and keep admin views unfiltered).
+
+Provide a quick safety valve ENV SHOW_ALL_PRODUCTS=true that bypasses the filter for debugging.
+
+Acceptance:
+
+The public catalog only shows the active core set.
+
+5) Scripts
+Add three npm scripts under server/ (TypeScript, run with ts-node or compile first):
+
+Rebalance/Initialize core set
+
+server/scripts/rebalance-core-set.ts
+
+Sets exactly CORE_SET_SIZE items to active (random) and deactivates the rest.
+
+Usage: pnpm ts-node server/scripts/rebalance-core-set.ts
+
+(Optional) Prebuild derivatives
+
+server/scripts/prebuild-derivatives.ts
+
+For each active product: fetch original once, generate WebP at [384,640,1024], write to public/images/<id>/<w>.webp or to image-cache/ with the same hash logic.
+
+This lets you warm caches during deploy if desired.
+
+(Optional scaffold) Copy originals to cheap storage
+
+server/scripts/copy-originals-to-r2.ts (pseudo; I’ll configure creds later)
+
+Iterate products, stream from product.image URL and upload to R2/Bunny.
+
+Write a placeholder STORAGE_ORIGIN column or update image to the new URL when done.
+
+Do not run now; just create the file with TODOs and ENV placeholders.
+
+Acceptance:
+
+Running (1) sets the exact active count.
+
+Running (2) creates cached derivatives you can serve immediately.
+
+(3) exists as a scaffold with TODO markers and ENV names.
+
+6) ENV & caching
+Add .env (server):
+
+makefile
+Copy
+Edit
+ROTATION_ENABLED=true
+CORE_SET_SIZE=300
+ROTATION_CRON=0 6 * * *
+ROTATION_STRATEGY=random
+ALWAYS_ACTIVE_IDS=   # optional CSV
+SHOW_ALL_PRODUCTS=false
+IMAGE_DEFAULT_FMT=webp
+IMAGE_DEFAULT_Q=72
+IMAGE_ALLOWED_WIDTHS=384,640,1024,1280
+Ensure image-proxy sets:
+
+arduino
+Copy
+Edit
+Cache-Control: public, max-age=31536000, immutable
+On errors, return a small placeholder to avoid broken cards.
+
+Acceptance:
+
+ENV toggles work without code edits.
+
+Cache headers appear on /i/* responses.
+
+7) Testing checklist (please run)
+ Load a product grid: Network panel shows /i/p/:id?... hits, not Cloudinary.
+
+ Refresh: image responses are near‑instant (disk cache).
+
+ Set CORE_SET_SIZE=50, run rebalance-core-set, verify storefront shrinks accordingly.
+
+ Toggle ROTATION_ENABLED=true and confirm daily cron logs a rotation.
+
+ Switch fmt=avif in one <img> and verify it serves AVIF.
+
+ Verify long cache headers on images.
+
+Code Quality
+Keep functions small and typed.
+
+Guard rails: validate w, fmt, q and snap width to allowlist.
+
+Log cache hits/misses at debug level only.
+
+Centralize constants in server/image-config.ts if you prefer.
+
+Deliverables:
+
+New files:
+
+server/image-proxy.ts
+
+server/rotation/config.ts
+
+server/rotation/rotate-core-set.ts
+
+server/scripts/rebalance-core-set.ts
+
+server/scripts/prebuild-derivatives.ts
+
+server/scripts/copy-originals-to-r2.ts (scaffold)
+
+Updated:
+
+server/index.ts or server/routes.ts to mount /i/*
+
+Product listing queries to respect isActive
+
+client/src/components/product-card.tsx (and any other image usages)
+
+@shared/schema for isActive + lastRotatedAt
+
+.gitignore include image-cache/
+
+server/package.json with new deps and scripts

@@ -1,0 +1,74 @@
+Men's Clothing Midjourney Prompts - 25 Professional Product Photos
+================================================================
+
+**FORMAT FOR MIDJOURNEY:**
+Copy each prompt exactly as written, including the --v 6.1 --style raw --q 2 --ar 1:1 parameters
+
+**SHIRTS & TOPS (8 prompts)**
+
+1. Product photo of premium men's dress shirt, crisp white cotton, French cuffs, spread collar, perfectly pressed and folded, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+2. Product photo of men's casual polo shirt, navy blue pique cotton, three-button placket, ribbed collar and cuffs, laid flat display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+3. Product photo of men's flannel shirt, red and black buffalo plaid pattern, button-down collar, chest pocket, long sleeves, folded presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+4. Product photo of men's performance t-shirt, charcoal gray moisture-wicking fabric, crew neck, athletic fit, seamless construction, laid flat, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+5. Product photo of men's henley shirt, heather gray cotton blend, three-button placket, long sleeves, casual fit, textured fabric detail, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+6. Product photo of men's Oxford button-down shirt, light blue chambray, button-down collar, chest pocket, rolled sleeves, classic preppy style, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+7. Product photo of men's thermal underwear top, cream waffle-knit cotton, crew neck, ribbed cuffs, long sleeves, base layer design, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+8. Product photo of men's tank top, black cotton blend, ribbed construction, athletic cut, sleeveless design, muscle shirt style, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**PANTS & BOTTOMS (6 prompts)**
+
+9. Product photo of men's dark wash denim jeans, straight leg cut, five-pocket styling, contrast stitching, button fly, premium selvage denim, folded display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+10. Product photo of men's chino pants, khaki cotton twill, flat front, tapered leg, belt loops, side pockets, business casual style, folded presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+11. Product photo of men's dress trousers, charcoal wool blend, pleated front, cuffed hem, crease pressed, formal business wear, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+12. Product photo of men's cargo shorts, olive green ripstop fabric, multiple pockets, drawstring waist, knee-length, utility style, laid flat, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+13. Product photo of men's athletic joggers, black performance fabric, elastic waistband, zippered pockets, tapered legs, reflective details, sportswear design, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+14. Product photo of men's swim trunks, navy blue with tropical print, mesh lining, elastic waistband, side pockets, quick-dry fabric, summer beachwear, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**OUTERWEAR & JACKETS (6 prompts)**
+
+15. Product photo of men's leather jacket, black genuine leather, zip front, multiple pockets, quilted shoulders, motorcycle style, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+16. Product photo of men's denim jacket, medium wash blue, button front, chest pockets, classic trucker style, cotton construction, folded presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+17. Product photo of men's wool peacoat, navy blue military style, double-breasted, horn buttons, notched lapels, winter outerwear, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+18. Product photo of men's bomber jacket, olive green nylon, ribbed cuffs and hem, zip front, MA-1 flight jacket style, casual outerwear, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+19. Product photo of men's hoodie sweatshirt, gray heather fleece, kangaroo pocket, drawstring hood, ribbed cuffs, casual comfort wear, folded display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+20. Product photo of men's windbreaker jacket, bright blue nylon, packable design, mesh lining, elastic cuffs, outdoor activewear, lightweight construction, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**FORMAL & BUSINESS WEAR (3 prompts)**
+
+21. Product photo of men's business suit, charcoal gray wool, two-button jacket, notched lapels, flat-front trousers, professional tailoring, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+22. Product photo of men's dress shirt and tie set, white cotton shirt with navy silk tie, geometric pattern, French cuffs, spread collar, formal presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+23. Product photo of men's blazer, navy blue cotton blend, gold buttons, patch pockets, notched lapels, smart casual style, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**ACTIVEWEAR (2 prompts)**
+
+24. Product photo of men's compression shorts, black moisture-wicking fabric, elastic waistband, athletic fit, seamless construction, workout gear, laid flat display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+25. Product photo of men's running shorts, bright orange polyester, built-in liner, side splits, reflective trim, lightweight athletic wear, 5-inch inseam, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**OPTIMIZATION NOTES:**
+- All prompts use --v 6.1 for latest Midjourney model
+- --style raw ensures realistic product photography
+- --q 2 provides optimal quality/speed balance
+- --ar 1:1 creates square images perfect for e-commerce
+- Each prompt specifies materials, colors, and key features
+- Professional studio lighting and white background for consistency
+- Hyperrealistic keyword ensures authentic product appearance

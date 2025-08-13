@@ -1,0 +1,100 @@
+To add a “spin‑the‑wheel” welcome bonus, you’ll want to implement it in a way that’s fair, server‑validated and limited (e.g. once per day or once per login). A good pattern is:
+
+Persist spin eligibility
+Add a lastSpinAt timestamp column to the users table in shared/schema.ts:
+
+ts
+Copy
+Edit
+export const users = pgTable("users", {
+  // …existing columns…
+  creditBalance: decimal("credit_balance", { precision: 10, scale: 2 }).notNull().default("1000.00"),
+  lastSpinAt: timestamp("last_spin_at"),
+});
+Run a migration to add this column.
+
+Server‑side spin endpoint
+In server/routes.ts, create a new authenticated route:
+
+ts
+Copy
+Edit
+const SPIN_REWARDS = [100, 250, 500, 750, 1000];
+
+app.post("/api/spin", authenticateToken, async (req: any, res) => {
+  const user = req.user;
+
+  // limit to once per day (or per login)
+  const lastSpin = user.lastSpinAt ? new Date(user.lastSpinAt) : null;
+  const now = new Date();
+  if (lastSpin && lastSpin.toDateString() === now.toDateString()) {
+    return res.status(429).json({ error: "Spin already used today" });
+  }
+
+  // pick a random reward
+  const reward = SPIN_REWARDS[Math.floor(Math.random() * SPIN_REWARDS.length)];
+
+  // update user balance and lastSpinAt
+  const updatedUser = await storage.updateUser(user.id, {
+    creditBalance: (parseFloat(user.creditBalance) + reward).toFixed(2),
+    lastSpinAt: now,
+  });
+
+  res.json({ reward, balance: updatedUser!.creditBalance });
+});
+You could choose a different eligibility rule—e.g. once per login session by storing a flag in session storage instead of lastSpinAt.
+
+Expose the API to the client
+In client/src/lib/api.ts add:
+
+ts
+Copy
+Edit
+spin: async (): Promise<{ reward: number; balance: string }> => {
+  const response = await apiRequest("POST", "/api/spin");
+  return response.json();
+},
+Add a spin‑wheel component on login
+
+Install a lightweight spinner component (for example react-custom-roulette or any spinner you prefer) by adding it to package.json and running npm install. If you don’t want an external dependency, you can animate a simple wheel with CSS by rotating an SVG divided into prize segments.
+
+Create a SpinModal component that shows the wheel and a “Spin” button. When the user clicks “Spin,” play the animation and call api.spin(). When the promise resolves, display the reward and update the user’s balance in your state (you can invalidate /api/auth/me so it reloads the new creditBalance).
+
+Use useAuth to determine whether the user has already spun. When the user logs in (in the onSuccess of the login mutation or when /api/auth/me is loaded), compare user.lastSpinAt with today’s date; if they haven’t spun today, show the SpinModal.
+
+Here’s a very simple sketch of how you might trigger it:
+
+tsx
+Copy
+Edit
+// In App.tsx or a top-level component
+const { user, isAuthenticated } = useAuth();
+const [showSpin, setShowSpin] = useState(false);
+
+useEffect(() => {
+  if (isAuthenticated && user && !hasSpunToday(user.lastSpinAt)) {
+    setShowSpin(true);
+  }
+}, [isAuthenticated, user]);
+
+return (
+  <>
+    {/* existing layout */}
+    {showSpin && (
+      <SpinModal
+        onClose={() => setShowSpin(false)}
+        onSpin={async () => {
+          const result = await api.spin();
+          // display result.reward, maybe toast
+          // update balance locally or refetch
+        }}
+      />
+    )}
+  </>
+);
+Implement hasSpunToday as a helper that returns true if lastSpinAt is today’s date.
+
+Ensure the spin has no real monetary value
+Since this “wheel” awards only fake JBN credits, it’s compliant with your existing anti‑consumption theme. Avoid introducing any mechanism that allows converting credits to real currency or charging a fee to spin, as that could cross into gambling.
+
+With these additions, when users log in they’ll see a fun spinner that awards them one of the predefined bonus amounts. The actual balance update is performed on the server to prevent client‑side tampering, and the lastSpinAt field ensures they can’t spin more often than you intend.

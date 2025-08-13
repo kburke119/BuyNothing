@@ -1,0 +1,75 @@
+Jewelry Midjourney Prompts - 25 Professional Product Photos
+================================================================
+
+**FORMAT FOR MIDJOURNEY:**
+Copy each prompt exactly as written, including the --v 6.1 --style raw --q 2 --ar 1:1 parameters
+
+**NECKLACES & PENDANTS (7 prompts)**
+
+1. Product photo of sterling silver chain necklace, 18-inch length, box chain design, lobster clasp closure, polished finish, laid flat on white velvet, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+2. Product photo of gold pendant necklace, 14k yellow gold, heart-shaped pendant with cubic zirconia, delicate chain, elegant presentation, jewelry display stand, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+3. Product photo of pearl strand necklace, freshwater cultured pearls, graduated size, sterling silver clasp, classic elegance, curved presentation, velvet jewelry pad, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+4. Product photo of choker necklace, black velvet ribbon, vintage cameo pendant, adjustable tie closure, gothic romantic style, laid flat display, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+5. Product photo of statement necklace, chunky gold chain, oversized links, fashion jewelry, bold design, curved presentation on neck form, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+6. Product photo of tennis necklace, cubic zirconia stones, silver setting, continuous line design, brilliant sparkle, elegant curve display, jewelry stand, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+7. Product photo of layered necklace set, three different chain lengths, mixed metals gold and silver, delicate pendants, bohemian style, artfully arranged display, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**EARRINGS (6 prompts)**
+
+8. Product photo of diamond stud earrings, round brilliant cut, 14k white gold setting, push-back closure, matching pair, velvet jewelry box, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+9. Product photo of hoop earrings, rose gold plated, medium size, click closure, smooth finish, perfectly round shape, paired presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+10. Product photo of drop earrings, teardrop shaped pearls, sterling silver hooks, elegant dangle style, bridal jewelry, symmetrical pair display, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+11. Product photo of chandelier earrings, crystal beads, gold tone metal, ornate design, statement jewelry, dramatic length, hanging display presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+12. Product photo of geometric stud earrings, triangular shape, brushed gold finish, modern minimalist design, small size, flat lay presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+13. Product photo of vintage-inspired earrings, art deco design, emerald green stones, silver filigree setting, clip-on style, antique elegance, paired display, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**BRACELETS (5 prompts)**
+
+14. Product photo of tennis bracelet, cubic zirconia stones, sterling silver setting, continuous line design, secure clasp, curved wrist display, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+15. Product photo of charm bracelet, gold tone chain, multiple hanging charms, heart and star designs, adjustable length, laid flat presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+16. Product photo of leather wrap bracelet, brown braided leather, magnetic clasp, bohemian style, multiple wrap design, coiled presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+17. Product photo of bangle bracelet set, rose gold plated, three different widths, stackable design, smooth finish, nested presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+18. Product photo of beaded bracelet, natural gemstone beads, elastic cord, healing crystal design, colorful stones, circular arrangement, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**RINGS (4 prompts)**
+
+19. Product photo of engagement ring, solitaire diamond, 14k white gold band, six-prong setting, brilliant cut stone, velvet ring box, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+20. Product photo of wedding band set, matching his and hers rings, brushed gold finish, comfort fit design, classic style, side-by-side presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+21. Product photo of cocktail ring, large oval gemstone, ornate gold setting, vintage inspired design, statement piece, ring stand display, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+22. Product photo of stackable ring set, thin gold bands, different textures and finishes, delicate design, multiple rings, artfully stacked presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**WATCHES (3 prompts)**
+
+23. Product photo of women's dress watch, gold tone case, white leather strap, minimalist dial, roman numerals, elegant timepiece, flat presentation, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+24. Product photo of men's sport watch, stainless steel case, black rubber strap, chronograph functions, water resistant, masculine design, angled display, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+25. Product photo of vintage pocket watch, antique brass case, Roman numeral dial, chain fob, ornate engraving, classic timepiece, open case display, studio lighting, white background, hyperrealistic, professional jewelry photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**OPTIMIZATION NOTES:**
+- All prompts use --v 6.1 for latest Midjourney model
+- --style raw ensures realistic product photography
+- --q 2 provides optimal quality/speed balance
+- --ar 1:1 creates square images perfect for e-commerce
+- Each prompt specifies materials, metals, and gemstone details
+- Professional jewelry photography techniques with proper lighting
+- Hyperrealistic keyword ensures authentic jewelry appearance
+- Covers complete jewelry collection from everyday to luxury pieces

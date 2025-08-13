@@ -1,0 +1,63 @@
+TOYS & GAMES MIDJOURNEY PROMPTS
+Generated for Cloudinary upload and AI product processing
+
+BUILDING SETS & CONSTRUCTION (5 prompts)
+1. Product photo of LEGO-style building blocks set with colorful interlocking bricks, instruction booklet, white background, studio lighting, professional product photography --v 6.1 --style raw --q 2 --ar 1:1
+
+2. Product photo of magnetic building tiles set with geometric shapes in bright colors, educational construction toy, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+3. Product photo of wooden building blocks set with natural wood finish, various geometric shapes, educational toys, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+4. Product photo of engineering construction set with gears, bolts, and tools, STEM educational toy, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+5. Product photo of marble run building set with clear tubes, colorful marbles, construction base, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+BOARD GAMES & PUZZLES (5 prompts)
+6. Product photo of modern board game box with colorful artwork, game pieces visible, family game night, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+7. Product photo of 1000-piece jigsaw puzzle box with beautiful landscape artwork, puzzle pieces scattered, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+8. Product photo of strategy board game with wooden pieces, game board, cards, premium quality, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+9. Product photo of children's memory card game with colorful animal illustrations, educational games, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+10. Product photo of classic chess set with wooden board and pieces, traditional games, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+ACTION FIGURES & DOLLS (5 prompts)
+11. Product photo of superhero action figure with articulated joints, cape, detailed costume, collectible toy, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+12. Product photo of fashion doll with blonde hair, designer outfit, accessories, premium quality, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+13. Product photo of robot action figure with LED lights, transformable parts, futuristic design, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+14. Product photo of baby doll with realistic features, soft body, cute outfit, nurturing play, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+15. Product photo of collectible anime figure with detailed sculpting, dynamic pose, premium materials, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+ELECTRONIC & REMOTE CONTROL (5 prompts)
+16. Product photo of remote control drone with camera, four propellers, sleek design, black and white colors, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+17. Product photo of remote control car with realistic details, sports car design, working headlights, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+18. Product photo of electronic learning tablet for kids with colorful interface, educational apps, durable design, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+19. Product photo of robotic pet dog with sensors, interactive features, realistic movements, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+20. Product photo of handheld electronic game device with bright screen, colorful buttons, portable gaming, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+OUTDOOR & SPORTS TOYS (5 prompts)
+21. Product photo of colorful frisbee with aerodynamic design, outdoor sports toy, bright colors, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+22. Product photo of jump rope with comfortable handles, colorful cord, fitness toy for kids, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+23. Product photo of bubble machine with automatic bubble blowing, colorful design, outdoor fun, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+24. Product photo of sidewalk chalk set with colorful pieces, art supplies for outdoor creativity, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+25. Product photo of soccer ball with traditional black and white pattern, premium leather, official size, white background, studio lighting --v 6.1 --style raw --q 2 --ar 1:1
+
+Usage Instructions:
+1. Copy each prompt individually into Midjourney
+2. Upload generated images to Cloudinary with structure: justbuynothing/toys-and-games/[timestamp]_Product_photo_of_[description]_[uuid]_[version]
+3. Run processing script: node dev-scripts/cloudinary-api-ingestion.cjs
+4. AI will automatically generate authentic product details, pricing, and descriptions

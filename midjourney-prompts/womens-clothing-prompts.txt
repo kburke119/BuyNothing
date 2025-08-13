@@ -1,0 +1,75 @@
+Women's Clothing Midjourney Prompts - 25 Professional Product Photos
+================================================================
+
+**FORMAT FOR MIDJOURNEY:**
+Copy each prompt exactly as written, including the --v 6.1 --style raw --q 2 --ar 1:1 parameters
+
+**DRESSES & SKIRTS (6 prompts)**
+
+1. Product photo of women's midi dress, navy blue crepe fabric, wrap style, three-quarter sleeves, tie waist, elegant draping, laid flat display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+2. Product photo of women's little black dress, sleeveless sheath style, classic cut, knee-length, ponte knit fabric, professional cocktail dress, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+3. Product photo of women's maxi dress, floral print chiffon, flowing silhouette, halter neckline, backless design, summer evening wear, laid flat presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+4. Product photo of women's A-line skirt, burgundy wool blend, knee-length, high waist, side zipper, office appropriate, folded display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+5. Product photo of women's pleated midi skirt, dusty rose silk, accordion pleats, elastic waistband, feminine silhouette, hanging presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+6. Product photo of women's denim mini skirt, light wash blue, distressed details, button front, A-line cut, casual summer style, folded display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**TOPS & BLOUSES (7 prompts)**
+
+7. Product photo of women's silk blouse, cream color, button-front, relaxed fit, chest pocket, roll-up sleeves, professional business wear, folded presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+8. Product photo of women's off-shoulder top, white cotton, ruffle sleeves, elastic neckline, cropped length, romantic feminine style, laid flat display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+9. Product photo of women's cashmere sweater, soft gray, V-neck, long sleeves, ribbed trim, luxury knitwear, folded presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+10. Product photo of women's camisole tank top, dusty pink silk, adjustable straps, lace trim, layering piece, delicate construction, laid flat display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+11. Product photo of women's striped t-shirt, navy and white horizontal stripes, crew neck, short sleeves, cotton jersey, classic Breton style, folded display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+12. Product photo of women's bodysuit, black stretch fabric, scoop neckline, long sleeves, snap closures, form-fitting base layer, laid flat presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+13. Product photo of women's peasant blouse, white cotton with embroidered details, balloon sleeves, tassel ties, bohemian style, romantic silhouette, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**PANTS & JEANS (5 prompts)**
+
+14. Product photo of women's high-waisted jeans, dark indigo denim, skinny fit, stretch fabric, five-pocket styling, premium construction, folded display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+15. Product photo of women's wide-leg trousers, camel colored wool, high waist, pressed crease, tailored fit, office appropriate, hanging presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+16. Product photo of women's yoga leggings, black moisture-wicking fabric, high waistband, seamless construction, athletic wear, compression fit, laid flat display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+17. Product photo of women's cropped pants, white cotton blend, ankle length, straight leg, side zipper, summer casual wear, folded presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+18. Product photo of women's palazzo pants, emerald green flowing fabric, wide leg, elastic waist, bohemian style, flowing silhouette, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**OUTERWEAR & JACKETS (4 prompts)**
+
+19. Product photo of women's trench coat, classic beige gabardine, double-breasted, belt closure, storm flaps, timeless design, hanging presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+20. Product photo of women's blazer, navy blue wool, tailored fit, notched lapels, single button, professional business wear, hanging display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+21. Product photo of women's denim jacket, medium wash blue, button front, chest pockets, cropped length, classic trucker style, folded presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+22. Product photo of women's cardigan sweater, soft pink cashmere, open front, long sleeves, ribbed trim, cozy knitwear, folded display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**ACTIVEWEAR & UNDERGARMENTS (3 prompts)**
+
+23. Product photo of women's sports bra, coral pink performance fabric, medium support, racerback design, moisture-wicking, seamless construction, laid flat display, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+24. Product photo of women's athletic shorts, black performance fabric, high waist, side pockets, compression fit, workout wear, laid flat presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+25. Product photo of women's lingerie set, dusty rose lace, bralette and matching panties, delicate construction, romantic design, elegant presentation, studio lighting, white background, hyperrealistic, professional e-commerce photography --v 6.1 --style raw --q 2 --ar 1:1
+
+**OPTIMIZATION NOTES:**
+- All prompts use --v 6.1 for latest Midjourney model
+- --style raw ensures realistic product photography
+- --q 2 provides optimal quality/speed balance
+- --ar 1:1 creates square images perfect for e-commerce
+- Each prompt specifies materials, colors, and key features
+- Professional studio lighting and white background for consistency
+- Hyperrealistic keyword ensures authentic product appearance
+- Covers full range of women's fashion categories and styles

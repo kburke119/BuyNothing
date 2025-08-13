@@ -1,0 +1,43 @@
+Context: We have a full‑stack project with a Cloudinary‑to‑product pipeline. The script dev-scripts/smart-cloudinary-sync.cjs currently fetches all images from Cloudinary every time it runs, which burns through our Cloudinary Admin API quota. On the front‑end we generate multiple unique image transformation URLs that create too many derived assets. We’d like to reduce Cloudinary usage without changing how the site looks.
+
+Tasks:
+
+Incremental Cloudinary sync
+
+In smart-cloudinary-sync.cjs, add logic to avoid fetching the entire asset list on each run.
+
+Write a small helper that reads and writes a .last_sync.json file in dev-scripts/ (or stores a timestamp in the database). It should contain the ISO timestamp of the last successful sync, e.g. { "lastSync": "2025-08-05T18:32:00Z" }.
+
+When calling the Cloudinary Admin API, pass the updated_at parameter with the value from lastSync so that only assets uploaded or modified after that timestamp are returned. (Cloudinary’s Node SDK supports this via cloudinary.v2.api.resources({ type:'upload', prefix:'justbuynothing', next_cursor, …updated_at>=…}).)
+
+After processing new images, update .last_sync.json with the current timestamp. If the file doesn’t exist, fall back to the beginning of time.
+
+Keep the existing check that skips creating products whose image URL already exists in the database.
+
+Standardise image transformations
+
+Our current generateResponsiveImageUrls function in server/lib/image-utils.js defines four different transformations per image (200×200, 400×400, 800×800 and “original”). To avoid accidental proliferation of derived assets:
+
+Verify that these are the only transformations used throughout the code. Don’t generate any ad‑hoc sizes or crops elsewhere in the client. If you find other w_… or h_… strings in JSX, replace them with calls to getOptimalImageUrl(...) or define a named transformation in Cloudinary and reference it.
+
+Consider defining a named transformation in Cloudinary (e.g. t_card = w_400,h_400,c_fit,q_auto,f_auto) and reference it in the URLs instead of inlining the parameters. This way Cloudinary treats them as the same derived asset.
+
+Lazy‑load and cache images
+
+Ensure all <img> tags include loading="lazy" and decoding="async" (you already have this in generatePictureElement). Check that the product cards and other components use these helpers rather than hard‑coding <img src="..."> tags.
+
+Confirm that you’re using q_auto and f_auto in your Cloudinary URLs so images are optimally compressed and cached by the CDN.
+
+Reduce sync frequency
+
+Update your deployment or development scripts so that smart-cloudinary-sync.cjs is not run on every start of the app. It should be run only when new images are uploaded (e.g. manually via a CLI command or a scheduled job). Update replit.md with this best practice so future contributors know when to run it.
+
+Clean up unused derived images (optional)
+
+If you remove or rename products/categories, call cloudinary.v2.api.delete_derived_resources_by_transformation in your cleanup script to delete stale transformations and free up storage. This isn’t strictly required for the sync logic but helps control costs.
+
+Please make these changes and test that:
+
+Running node dev-scripts/smart-cloudinary-sync.cjs twice in a row results in no Cloudinary Admin API calls on the second run (because there are no new images).
+
+Loading the site still shows responsive images at 200 px, 400 px and 800 px sizes, and no unexpected transformations are generated.

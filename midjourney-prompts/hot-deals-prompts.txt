@@ -1,0 +1,41 @@
+HOT DEALS PRODUCT PHOTOGRAPHY PROMPTS - 10 ITEMS
+Mix of Home & Kitchen, Electronics, and Toys for Special Promotions
+
+PROMPT 1 - INSTANT POT PRESSURE COOKER:
+Professional product photography of a stainless steel electric pressure cooker, 6-quart capacity, modern design with digital display panel, black control knobs, steam valve visible, positioned on white studio background, commercial lighting setup, high-end kitchen appliance photography style --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 2 - GAMING MECHANICAL KEYBOARD:
+Professional product photography of RGB mechanical gaming keyboard, full-size layout with colorful backlighting, black aluminum frame, individual key switches visible, USB cable neatly positioned, on clean white background, tech product photography lighting, commercial quality --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 3 - CHILDREN'S BUILDING BLOCKS SET:
+Professional product photography of colorful wooden building blocks educational toy set, various geometric shapes in bright primary colors, some blocks stacked creatively, natural wood texture visible, arranged on white background, clean commercial toy photography style --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 4 - STAINLESS STEEL COFFEE MAKER:
+Professional product photography of programmable drip coffee maker, brushed stainless steel finish, glass carafe, digital clock display, water reservoir visible, sleek modern design, positioned on white studio background, kitchen appliance commercial photography --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 5 - WIRELESS BLUETOOTH EARBUDS:
+Professional product photography of premium wireless earbuds in charging case, sleek black design, case open showing earbuds inside, LED charging indicators visible, modern minimalist styling, on clean white background, high-end tech product photography --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 6 - REMOTE CONTROL DRONE TOY:
+Professional product photography of quadcopter drone toy, black and orange color scheme, propeller guards attached, remote controller positioned nearby, LED lights visible on drone body, on white studio background, commercial toy photography style --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 7 - NON-STICK COOKWARE SET:
+Professional product photography of 10-piece non-stick cookware set, dark gray coating, stainless steel handles, multiple pots and pans of different sizes neatly arranged, lids visible, on white background, commercial kitchen product photography --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 8 - TABLET COMPUTER:
+Professional product photography of 10-inch tablet device, sleek black bezel, screen displaying colorful interface, positioned at slight angle, power button and ports visible, modern minimalist design, on clean white background, premium tech photography --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 9 - EDUCATIONAL STEM ROBOT KIT:
+Professional product photography of programmable robot building kit for kids, colorful plastic components, sensors and motors visible, partially assembled robot shown, instruction manual nearby, educational toy styling, on white studio background --v 6.1 --style raw --q 2 --ar 1:1
+
+PROMPT 10 - SMART AIR FRYER:
+Professional product photography of digital touchscreen air fryer, black exterior with clear viewing window, basket partially pulled out, modern appliance design, LED display showing temperature, positioned on white background, commercial kitchen photography style --v 6.1 --style raw --q 2 --ar 1:1
+
+SETTINGS FOR ALL PROMPTS:
+- Version: --v 6.1
+- Style: --style raw  
+- Quality: --q 2
+- Aspect Ratio: --ar 1:1
+- Background: Clean white studio background
+- Lighting: Professional commercial product photography
+- Focus: Sharp detail, premium presentation
