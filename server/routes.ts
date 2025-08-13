@@ -971,8 +971,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Download endpoint for project files
-  app.get('/download/:filename', (req, res) => {
+  // Download endpoint for project files - must be before catch-all route
+  app.get('/api/download/:filename', (req, res) => {
+    console.log(`Download request for: ${req.params.filename}`);
     const filename = req.params.filename;
     const allowedFiles = [
       'buynothing-minimal.zip',
@@ -985,15 +986,19 @@ export async function registerRoutes(app: Express): Promise<Server> {
     ];
     
     if (!allowedFiles.includes(filename)) {
+      console.log(`File not allowed: ${filename}`);
       return res.status(404).json({ error: 'File not found' });
     }
     
     const filePath = path.join(process.cwd(), filename);
+    console.log(`Looking for file at: ${filePath}`);
     
     if (!fs.existsSync(filePath)) {
+      console.log(`File does not exist: ${filePath}`);
       return res.status(404).json({ error: 'File does not exist' });
     }
     
+    console.log(`Serving file: ${filePath}`);
     res.download(filePath, filename);
   });
 
