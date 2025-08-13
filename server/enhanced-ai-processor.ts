@@ -319,6 +319,18 @@ Return ONLY a JSON object with this exact structure:
     title = title.replace(/\s+[A-Z]$/, ''); // Remove single capital letters at end
     title = title.replace(/\s+W$|Wit$|Wi$/, ''); // Remove common cutoffs
     
+    // Fix common color cutoffs  
+    title = title.replace(/\s+Ri$/, ''); // Remove incomplete "Ri"
+    title = title.replace(/\s+Bl$/, ' Blue'); // Fix "Bl" to "Blue"  
+    title = title.replace(/\s+Gr$/, ' Green'); // Fix "Gr" to "Green"
+    title = title.replace(/\s+Br$/, ' Brown'); // Fix "Br" to "Brown"
+    title = title.replace(/\s+Wh$/, ' White'); // Fix "Wh" to "White"
+    title = title.replace(/\s+Ye$/, ' Yellow'); // Fix "Ye" to "Yellow"
+    title = title.replace(/\s+Re$/, ' Red'); // Fix "Re" to "Red"
+    title = title.replace(/\s+Pi$/, ' Pink'); // Fix "Pi" to "Pink"
+    title = title.replace(/\s+Or$/, ' Orange'); // Fix "Or" to "Orange"
+    title = title.replace(/\s+Pu$/, ' Purple'); // Fix "Pu" to "Purple"
+    
     // Clean up extra spaces and format properly
     title = title.replace(/\s+/g, ' ').trim();
     description = description.replace(/\s+/g, ' ').trim();
