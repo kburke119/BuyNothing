@@ -315,7 +315,23 @@ Return ONLY a JSON object with this exact structure:
       'perfomance': 'performance',
       'comfortabl': 'comfortable',
       'durabilit': 'durability',
-      'reliabil': 'reliability'
+      'reliabil': 'reliability',
+      'rnning': 'running',
+      'orang ': 'orange ',
+      'blu ': 'blue ',
+      'gre ': 'green ',
+      'whi ': 'white ',
+      'bla ': 'black ',
+      'yell ': 'yellow ',
+      'pin ': 'pink ',
+      'pur ': 'purple ',
+      'comfortablee': 'comfortable',
+      'ingreendients': 'ingredients',
+      'qualityy': 'quality',
+      'materialls': 'materials',
+      'constructionn': 'construction',
+      'designn': 'design',
+      'perfectt': 'perfect'
     };
     
     Object.entries(typoFixes).forEach(([typo, correct]) => {
@@ -338,6 +354,10 @@ Return ONLY a JSON object with this exact structure:
     title = title.replace(/\s+Pi$/, ' Pink'); // Fix "Pi" to "Pink"
     title = title.replace(/\s+Or$/, ' Orange'); // Fix "Or" to "Orange"
     title = title.replace(/\s+Pu$/, ' Purple'); // Fix "Pu" to "Purple"
+    
+    // Fix common material/style cutoffs
+    title = title.replace(/\s+Brai$/, ' Braided'); // Fix "Brai" to "Braided"
+    title = title.replace(/\s+Leath$/, ' Leather'); // Fix "Leath" to "Leather"
     
     // Clean up extra spaces and format properly
     title = title.replace(/\s+/g, ' ').trim();
