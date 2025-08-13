@@ -104,26 +104,30 @@ class EnhancedAIProcessor {
 
       this.log(`🔍 Processing product ${product.id} (attempt ${attempt})`);
 
-      const prompt = `Analyze this product image and create authentic, branded product details. 
+      const prompt = `Analyze this product image carefully and create authentic product details that EXACTLY match what you see.
 
-IMPORTANT: Use only FICTIONAL brand names to avoid trademark issues.
+CRITICAL REQUIREMENTS:
+- The title MUST accurately describe the actual product shown in the image
+- If you see a router/networking device, call it a "Wireless Router" NOT "Laptop"
+- If you see a robot dog toy, call it "Robot Dog Toy" NOT "Collection"
+- Be specific and descriptive based on the visual appearance
+- Use simple, clear product names without fictional brand names
+- Category context: ${product.category}
 
 Generate:
-1. A compelling product title with a fictional brand name
-2. A detailed description (2-3 sentences)
-3. 3-5 key features as an array
-4. A fictional brand name
-5. A model name/number
-
-Category: ${product.category}
+1. A specific product title that matches the image (NO generic "Collection" or "Series")
+2. A detailed description (2-3 sentences) that describes what's actually shown
+3. 3-5 key features as an array based on visual elements
+4. Keep brand as "Generic" 
+5. A simple model name
 
 Return ONLY a JSON object with this exact structure:
 {
-  "title": "Brand Name Product Title",
-  "description": "Detailed product description...",
+  "title": "Specific Product Name Based On Image",
+  "description": "Detailed product description matching the visual...",
   "features": ["Feature 1", "Feature 2", "Feature 3"],
-  "brand": "BrandName",
-  "model": "Model123"
+  "brand": "Generic",
+  "model": "Standard"
 }`;
 
       const response = await openai.chat.completions.create({
