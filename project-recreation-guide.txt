@@ -1,0 +1,73 @@
+BUYNOTHING PROJECT RECREATION GUIDE
+===================================
+
+If downloads aren't working, you can recreate the therapeutic shopping simulator manually:
+
+STEP 1: CREATE NEW REPLIT PROJECT
+- Choose "Node.js" template
+- Name it "buynothing"
+
+STEP 2: UPDATE PACKAGE.JSON
+Replace the contents with:
+{
+  "name": "buynothing",
+  "version": "1.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "NODE_ENV=development tsx server/index.ts",
+    "build": "vite build && esbuild server/index.ts --platform=node --packages=external --bundle --format=esm --outdir=dist",
+    "db:push": "drizzle-kit push"
+  },
+  "dependencies": {
+    "@neondatabase/serverless": "^0.9.0",
+    "drizzle-orm": "^0.33.0",
+    "drizzle-kit": "^0.24.0",
+    "express": "^4.18.2",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0",
+    "vite": "^5.0.0",
+    "@vitejs/plugin-react": "^4.0.0",
+    "typescript": "^5.0.0",
+    "tsx": "^4.0.0",
+    "tailwindcss": "^3.3.0",
+    "wouter": "^3.0.0",
+    "zustand": "^4.4.1",
+    "@tanstack/react-query": "^5.0.0",
+    "@radix-ui/react-dialog": "^1.0.0",
+    "lucide-react": "^0.300.0"
+  }
+}
+
+STEP 3: SET ENVIRONMENT SECRETS
+In Replit Secrets tab, add:
+- DATABASE_URL: Your Neon PostgreSQL connection string
+- JWT_SECRET: Any random string
+
+STEP 4: KEY FEATURES TO IMPLEMENT
+1. Product catalog with 1,309 items (Cloudinary hosted images)
+2. NoBucks reward system with spinning wheel
+3. Guest checkout process
+4. User authentication
+5. Mobile-responsive design
+6. Google Analytics integration
+
+STEP 5: DATABASE SCHEMA
+Create shared/schema.ts with tables for:
+- users (authentication and credit balance)
+- products (catalog with pricing and categories)
+- rewards (51 tasks for earning NoBucks)
+- orders (purchase tracking)
+- reviews (product feedback)
+
+STEP 6: THERAPEUTIC FOCUS
+Mission: Safe shopping simulation for those with:
+- Shopping addiction
+- ADHD
+- Dementia
+- Anyone wanting to practice mindful consumption
+
+The app provides the shopping experience without financial burden.
+
+Run: npm install && npm run db:push && npm run dev
+
+Your therapeutic shopping simulator will be ready!

@@ -1,0 +1,9 @@
+BuyNothing Project Download Test
+
+This is a test file to verify download functionality.
+
+If you can see this content, downloads are working.
+
+Project: Therapeutic Shopping Simulator
+Files available: buynothing-minimal.zip (11KB)
+Date: August 2025

@@ -971,6 +971,32 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
+  // Download endpoint for project files
+  app.get('/download/:filename', (req, res) => {
+    const filename = req.params.filename;
+    const allowedFiles = [
+      'buynothing-minimal.zip',
+      'buynothing-client.zip', 
+      'buynothing-server.zip',
+      'buynothing-code.tar.gz',
+      'download-test.txt',
+      'quick-setup.md',
+      'project-recreation-guide.txt'
+    ];
+    
+    if (!allowedFiles.includes(filename)) {
+      return res.status(404).json({ error: 'File not found' });
+    }
+    
+    const filePath = path.join(process.cwd(), filename);
+    
+    if (!fs.existsSync(filePath)) {
+      return res.status(404).json({ error: 'File does not exist' });
+    }
+    
+    res.download(filePath, filename);
+  });
+
   // Serve midjourney images statically with nested folder support
   app.get('/midjourney-images/*', (req, res) => {
     const imagePath = req.path.replace('/midjourney-images/', '');
