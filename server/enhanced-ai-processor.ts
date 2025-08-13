@@ -157,16 +157,19 @@ Return ONLY a JSON object with this exact structure:
         throw new Error('Missing required fields in AI response');
       }
 
+      // Clean the AI-generated data before saving
+      const cleanedData = this.cleanProductData(aiData);
+      
       // Update product with AI-generated data
       await sql`
         UPDATE products 
         SET 
-          title = ${aiData.title},
-          description = ${aiData.description},
-          detailed_description = ${aiData.description},
-          features = ${aiData.features},
-          brand = ${aiData.brand || 'Premium'},
-          model = ${aiData.model || 'Standard'},
+          title = ${cleanedData.title},
+          description = ${cleanedData.description},
+          detailed_description = ${cleanedData.description},
+          features = ${cleanedData.features},
+          brand = ${cleanedData.brand || 'Generic'},
+          model = ${cleanedData.model || 'Standard'},
           ai_processed_at = NOW(),
           processing_status = 'ai_processed',
           processing_errors = NULL,
@@ -263,6 +266,81 @@ Return ONLY a JSON object with this exact structure:
       const errorMessage = error instanceof Error ? error.message : 'Unknown error';
       this.log(`❌ Error updating processing stats: ${errorMessage}`, 'ERROR');
     }
+  }
+
+  // Product data cleaning function - applies all our quality rules
+  private cleanProductData(data: any): any {
+    let title = data.title || '';
+    let description = data.description || '';
+    
+    // Remove branded names and make generic
+    const brandedNames = [
+      'SportElite', 'TechPro', 'LuxeStyle', 'AromaGlow', 'LuxeLash', 'VerdeGlow',
+      'Aether', 'Lumina Luxe', 'KidScope', 'PlayChef', 'GlowFlex', 'TuscanCraft',
+      'LuxeDesign', 'MarbleElegance', 'CozyLiving', 'Brevivo', 'AuraTech',
+      'LumiSphere', 'LuxeAura', 'TechEase', 'DomesticCraft', 'UrbanCraft',
+      'LuxeGems', 'LifeStyle'
+    ];
+    
+    brandedNames.forEach(brand => {
+      title = title.replace(new RegExp(brand, 'gi'), '');
+      description = description.replace(new RegExp(brand, 'gi'), 'premium');
+    });
+    
+    // Fix common typos and incomplete words
+    const typoFixes = {
+      'Bilding': 'Building',
+      'Colorfl': 'Colorful', 
+      'Bllet': 'Bullet',
+      'Moistrizing': 'Moisturizing',
+      'Hyalronic': 'Hyaluronic',
+      'Slfate': 'Sulfate',
+      'Cbic': 'Cubic',
+      'Std': 'Stud',
+      'Chnky': 'Chunky',
+      'Medim': 'Medium',
+      'Genin': 'Genuine',
+      'Aerodynami': 'Aerodynamic',
+      'Handl': 'Handles',
+      'Realisti': 'Realistic',
+      'Miniatr': 'Miniatures'
+    };
+    
+    Object.entries(typoFixes).forEach(([typo, correct]) => {
+      title = title.replace(new RegExp(typo, 'gi'), correct);
+      description = description.replace(new RegExp(typo, 'gi'), correct);
+    });
+    
+    // Remove trailing single letters and incomplete words
+    title = title.replace(/\s+[A-Z]$/, ''); // Remove single capital letters at end
+    title = title.replace(/\s+W$|Wit$|Wi$/, ''); // Remove common cutoffs
+    
+    // Clean up extra spaces and format properly
+    title = title.replace(/\s+/g, ' ').trim();
+    description = description.replace(/\s+/g, ' ').trim();
+    
+    // Remove redundant "Premium" or "Advanced" if already present
+    if (title.includes('Premium') || title.includes('Advanced')) {
+      title = title.replace(/^(Premium|Advanced)\s+/, '');
+    }
+    
+    // Ensure title length is reasonable (15-45 characters)
+    if (title.length > 45) {
+      title = title.substring(0, 42) + '...';
+    }
+    
+    // Clean brand field - no branded names
+    let brand = data.brand || 'Generic';
+    brandedNames.forEach(brandName => {
+      brand = brand.replace(new RegExp(brandName, 'gi'), 'Generic');
+    });
+    
+    return {
+      ...data,
+      title,
+      description,
+      brand
+    };
   }
 
   // Utility delay function
