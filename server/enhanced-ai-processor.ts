@@ -345,6 +345,10 @@ Return ONLY a JSON object with this exact structure:
       title = title.substring(0, 42) + '...';
     }
     
+    // Fix duplicate words that can occur from replacements
+    title = title.replace(/(\w+)\s+\1/gi, '$1'); // Remove duplicate words
+    description = description.replace(/(\w+)\s+\1/gi, '$1'); // Remove duplicate words in description
+    
     // Clean brand field - no branded names
     let brand = data.brand || 'Generic';
     brandedNames.forEach(brandName => {
