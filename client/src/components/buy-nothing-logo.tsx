@@ -1,4 +1,4 @@
-import logoImage from '@assets/Buy_Nothing_Logo_1753235108982.png';
+import logoImage from '@assets/JBN_1755475975255.png';
 
 interface BuyNothingLogoProps {
   className?: string;
