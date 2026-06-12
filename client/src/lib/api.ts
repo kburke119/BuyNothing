@@ -101,9 +101,9 @@ export const api = {
   },
   
   orders: {
-    getAll: async (authenticatedUserId?: string): Promise<Order[]> => {
-      const userId = getUserId(authenticatedUserId);
-      const response = await apiRequest('GET', `/api/orders?userId=${userId}`);
+    getAll: async (_authenticatedUserId?: string): Promise<Order[]> => {
+      // Server derives the user from the auth token; no client-supplied id
+      const response = await apiRequest('GET', '/api/orders');
       return response.json();
     },
     getById: async (id: number): Promise<Order> => {

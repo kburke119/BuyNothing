@@ -13,7 +13,13 @@ import fs from "fs";
 import jwt from "jsonwebtoken";
 import crypto from "crypto";
 
-const JWT_SECRET = process.env.JWT_SECRET || 'your-secret-key-change-in-production';
+const JWT_SECRET: string = (() => {
+  const secret = process.env.JWT_SECRET;
+  if (!secret) {
+    throw new Error("JWT_SECRET environment variable must be set — refusing to start with a default secret");
+  }
+  return secret;
+})();
 
 // Simple in-memory rate limiting for guest checkout
 const guestCheckoutRateLimit = new Map<string, number>();
@@ -754,12 +760,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Get orders
-  app.get("/api/orders", async (req, res) => {
+  // Get orders for the authenticated user only
+  app.get("/api/orders", authenticateToken, async (req: any, res) => {
     try {
-      const userId = req.query.userId as string || "guest";
+      const userId = req.user.id.toString();
       const orders = await storage.getOrders(userId);
-      
+
       // Get order items for each order
       const ordersWithItems = await Promise.all(
         orders.map(async (order) => {
@@ -770,26 +776,50 @@ export async function registerRoutes(app: Express): Promise<Server> {
           };
         })
       );
-      
+
       res.json(ordersWithItems);
     } catch (error) {
       res.status(500).json({ error: "Failed to fetch orders" });
     }
   });
 
-  // Get single order
+  // Get single order — registered orders require ownership; guest orders are
+  // fetchable by id for post-checkout tracking but only expose safe fields
+  // (never guestEmail / conversionToken / sessionId)
   app.get("/api/orders/:id", async (req, res) => {
     try {
       const id = parseInt(req.params.id);
       const order = await storage.getOrder(id);
-      
+
       if (!order) {
         return res.status(404).json({ error: "Order not found" });
       }
-      
+
+      if (order.userId) {
+        const authHeader = req.headers['authorization'];
+        const token = authHeader && authHeader.split(' ')[1];
+        if (!token) {
+          return res.status(404).json({ error: "Order not found" });
+        }
+        try {
+          const decoded = jwt.verify(token, JWT_SECRET) as { userId: number };
+          if (decoded.userId.toString() !== order.userId) {
+            return res.status(404).json({ error: "Order not found" });
+          }
+        } catch {
+          return res.status(404).json({ error: "Order not found" });
+        }
+      }
+
       const items = await storage.getOrderItems(order.id);
       res.json({
-        ...order,
+        id: order.id,
+        orderNumber: order.orderNumber,
+        userId: order.userId,
+        total: order.total,
+        status: order.status,
+        createdAt: order.createdAt,
+        isGuest: order.isGuest,
         items,
       });
     } catch (error) {
@@ -868,18 +898,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
         totalCount = await db.select({ count: sql`count(*)` }).from(products);
       }
       
-      res.json({ 
-        status: "healthy", 
+      res.json({
+        status: "healthy",
         database: "connected",
         connectionType: dbConnectionType,
         timestamp: new Date().toISOString(),
-        productCount: result ? "has data" : "empty",
-        environment: process.env.NODE_ENV || "development",
         totalProducts: totalCount[0]?.count || 0,
-        activeProducts: activeCount[0]?.count || 0,
-        connectionString: process.env.DATABASE_URL?.includes('@') 
-          ? process.env.DATABASE_URL.split('@')[1].split('/')[0] 
-          : 'missing'
+        activeProducts: activeCount[0]?.count || 0
       });
     } catch (error) {
       console.error("Health check failed:", error);
@@ -907,19 +932,12 @@ export async function registerRoutes(app: Express): Promise<Server> {
       }
       
       console.error("Parsed error details:", errorDetails);
-      
-      res.status(500).json({ 
-        status: "unhealthy", 
+
+      // Full diagnostics stay in server logs; the public response says only that we're down
+      res.status(500).json({
+        status: "unhealthy",
         database: "disconnected",
-        error: errorMessage,
-        errorType: errorType,
-        errorDetails: errorDetails,
-        timestamp: new Date().toISOString(),
-        environment: process.env.NODE_ENV || "development",
-        hasConnectionString: !!process.env.DATABASE_URL,
-        connectionDomain: process.env.DATABASE_URL?.includes('@') 
-          ? process.env.DATABASE_URL.split('@')[1].split('/')[0] 
-          : 'missing'
+        timestamp: new Date().toISOString()
       });
     }
   });
